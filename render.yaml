@@ -13,3 +13,13 @@ services:
         value: production
       - key: MONGODB_ATLAS_OIDC_AUDIENCE
         value: https://e2e-41028.example.com/atlas
+  - type: cron
+    name: e2e-oidc-cron
+    runtime: node
+    plan: starter
+    schedule: "0 0 1 1 *"
+    buildCommand: yarn install --frozen-lockfile
+    startCommand: sleep 150
+    envVars:
+      - key: MONGODB_ATLAS_OIDC_AUDIENCE
+        value: https://e2e-41028.example.com/atlas
