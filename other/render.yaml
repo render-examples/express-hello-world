@@ -1,0 +1,15 @@
+services:
+  - type: keyvalue
+    name: 41059-kv-other
+    plan: starter
+    ipAllowList: []
+databases:
+  - name: 41059-db-other
+    plan: basic-256mb
+    postgresMajorVersion: "16"
+buildSources:
+  - name: 41059-bs-other
+    git:
+      runtime: node
+      buildCommand: yarn
+      region: oregon
