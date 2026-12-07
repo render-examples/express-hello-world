@@ -11,3 +11,12 @@ services:
     envVars:
       - key: MONGODB_ATLAS_OIDC_AUDIENCE
         value: https://e2e-41028.example.com/atlas
+  - type: web
+    name: 41036-api
+    runtime: node
+    plan: starter
+    buildCommand: yarn install --frozen-lockfile
+    startCommand: node app.js
+    envVars:
+      - key: MONGODB_ATLAS_OIDC_AUDIENCE
+        value: https://e2e-41028.example.com/atlas
