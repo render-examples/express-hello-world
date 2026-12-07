@@ -35,7 +35,7 @@ databases:
     plan: basic-256mb
   - name: 41059-db-none2
     plan: basic-256mb
-    postgresMajorVersion: "16"
+    postgresMajorVersion: "17"
 buildSources:
   - name: 41059-bs-own
     git:
