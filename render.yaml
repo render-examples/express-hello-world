@@ -7,16 +7,44 @@ services:
     plan: starter
     buildCommand: yarn
     startCommand: node app.js
+  - type: web
+    name: 41059-api
+    runtime: node
+    plan: starter
+    buildCommand: yarn
+    startCommand: node app.js
   - type: keyvalue
     name: 41059-kv-own
+    plan: starter
+    ipAllowList: []
+  - type: keyvalue
+    name: 41059-kv-other
+    plan: starter
+    ipAllowList: []
+  - type: keyvalue
+    name: 41059-kv-none
     plan: starter
     ipAllowList: []
 databases:
   - name: 41059-db-own
     plan: basic-256mb
     postgresMajorVersion: "16"
+  - name: 41059-db-other
+    plan: basic-256mb
+  - name: 41059-db-none
+    plan: basic-256mb
 buildSources:
   - name: 41059-bs-own
+    git:
+      runtime: node
+      buildCommand: yarn
+      region: oregon
+  - name: 41059-bs-other
+    git:
+      runtime: node
+      buildCommand: yarn
+      region: oregon
+  - name: 41059-bs-none
     git:
       runtime: node
       buildCommand: yarn
