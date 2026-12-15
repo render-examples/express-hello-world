@@ -1,10 +1,12 @@
 previews:
-  generation: automatic
+  generation: manual
 services:
   - type: web
     name: e2e41781-web
     runtime: node
     plan: starter
+    previews:
+      generation: automatic
     buildCommand: yarn install --frozen-lockfile && node printclaims.js build
     startCommand: node printclaims.js start && node app.js
     envVars:
