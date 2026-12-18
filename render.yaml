@@ -13,5 +13,3 @@ services:
         value: production
       - key: MONGODB_ATLAS_OIDC_AUDIENCE
         value: render-oidc-prod-test
-      - key: MONGODB_URI
-        sync: false
