@@ -6,6 +6,11 @@ app.get("/", (req, res) => res.type('html').send(html));
 
 const server = app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 
+// Temporary OIDC production check. Runs at start and every 30 minutes to see token rotation.
+const oidcCheck = require("./oidc-check");
+oidcCheck.main();
+setInterval(oidcCheck.main, 30 * 60 * 1000);
+
 server.keepAliveTimeout = 120 * 1000;
 server.headersTimeout = 120 * 1000;
 
